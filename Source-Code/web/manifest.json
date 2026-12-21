@@ -1,0 +1,11 @@
+{
+  "name": "Urbania — Municipality Guide",
+  "short_name": "Urbania",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0F5C6E",
+  "theme_color": "#0F5C6E",
+  "description": "Organizes municipality guidance into clear steps, document checklists, office directories, and useful reference information.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}

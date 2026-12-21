@@ -1,0 +1,58 @@
+[
+  {
+    "id": "certificates",
+    "name": "Birth, Death & Civil Certificates",
+    "shortName": "Certificates",
+    "description": "Register life events and obtain certified civic records.",
+    "iconKey": "certificates",
+    "accentColorHex": 4279196782
+  },
+  {
+    "id": "property_tax",
+    "name": "Property Tax & Land Records",
+    "shortName": "Property Tax",
+    "description": "Assess, pay, mutate, and verify municipal property records.",
+    "iconKey": "property_tax",
+    "accentColorHex": 4281563726
+  },
+  {
+    "id": "water",
+    "name": "Water Supply & Sanitation",
+    "shortName": "Water & Drain",
+    "description": "New water connections, meter issues, billing, and drainage.",
+    "iconKey": "water",
+    "accentColorHex": 4279263895
+  },
+  {
+    "id": "business",
+    "name": "Trade License & Business Permits",
+    "shortName": "Trade License",
+    "description": "Start, renew, or update municipal business authorizations.",
+    "iconKey": "business",
+    "accentColorHex": 4288371222
+  },
+  {
+    "id": "building",
+    "name": "Building Approvals & Occupancy",
+    "shortName": "Building",
+    "description": "Construction permits, plan approvals, and completion certificates.",
+    "iconKey": "building",
+    "accentColorHex": 4284304538
+  },
+  {
+    "id": "waste",
+    "name": "Waste Management & Civic Complaints",
+    "shortName": "Waste & Issues",
+    "description": "Pickup requests, streetlights, road repairs, and grievances.",
+    "iconKey": "waste",
+    "accentColorHex": 4280188491
+  },
+  {
+    "id": "welfare",
+    "name": "Senior Citizen & Welfare Services",
+    "shortName": "Welfare",
+    "description": "Community ID cards, pension verification, and accessibility aid.",
+    "iconKey": "welfare",
+    "accentColorHex": 4287447144
+  }
+]

@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "birth_certificate",
+    "categoryId": "certificates",
+    "title": "Birth Certificate Registration & Copy",
+    "summary": "Register a newborn birth and download or collect an official certified birth certificate.",
+    "department": "Vital Statistics & Civil Registration",
+    "mode": "Hybrid",
+    "estimatedDays": 5,
+    "timelineLabel": "3–7 working days",
+    "feeSummary": "Free within 21 days",
+    "isFree": true,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "Lifetime",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Parents, legal guardians, or hospital registrar applying for a birth occurring within municipal limits.",
+    "steps": [
+      {
+        "id": "bc_1",
+        "order": 1,
+        "title": "Confirm hospital reporting",
+        "description": "If the birth occurred at a registered hospital or clinic, ask the medical records desk for the birth reporting slip and registration number.",
+        "locationOrPortal": "Hospital Records Desk",
+        "tip": "Most hospitals submit the record within 7–10 days. Keep the discharge summary safely."
+      },
+      {
+        "id": "bc_2",
+        "order": 2,
+        "title": "Verify spelling of names & dates",
+        "description": "Double-check the child's name, date/time of birth, and both parents' full legal names against government IDs.",
+        "locationOrPortal": "Home preparation",
+        "tip": "Correcting spelling mistakes later requires affidavits and extra visits."
+      },
+      {
+        "id": "bc_3",
+        "order": 3,
+        "title": "Submit Form CR-01 application",
+        "description": "Open the municipal civil registration portal or visit your Zonal Citizen Service Center to submit Form CR-01 with supporting documents.",
+        "locationOrPortal": "Citizen Portal or Ward Service Desk",
+        "tip": "Applying within 21 days of birth avoids late-registration penalties."
+      },
+      {
+        "id": "bc_4",
+        "order": 4,
+        "title": "Receive acknowledgment receipt",
+        "description": "Save the unique application/acknowledgment number printed on your receipt or sent via SMS/email.",
+        "locationOrPortal": "Submission Counter / Portal",
+        "tip": "Use this number to track status or reprint copies."
+      },
+      {
+        "id": "bc_5",
+        "order": 5,
+        "title": "Download or collect certified copy",
+        "description": "Once verified by the Registrar, download the digitally signed certificate or collect stamped copies from the service counter.",
+        "locationOrPortal": "Citizen Portal / Registrar Office",
+        "tip": "Request 2–3 extra copies if needed for passport or school admission."
+      }
+    ],
+    "documents": [
+      {
+        "id": "bc_d1",
+        "name": "Hospital birth discharge slip / medical report",
+        "copyType": "Original + Photocopy",
+        "isMandatory": true,
+        "notes": "For home births, attach witness declaration signed by ward officer or midwife."
+      },
+      {
+        "id": "bc_d2",
+        "name": "Parents' government photo ID proofs",
+        "copyType": "Self-attested photocopy",
+        "isMandatory": true,
+        "notes": "Names must match the birth application form."
+      },
+      {
+        "id": "bc_d3",
+        "name": "Proof of residential address",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Utility bill, lease agreement, or property tax receipt."
+      },
+      {
+        "id": "bc_d4",
+        "name": "Marriage certificate of parents",
+        "copyType": "Photocopy",
+        "isMandatory": false,
+        "notes": "Helpful for faster verification if requested by the ward clerk."
+      },
+      {
+        "id": "bc_d5",
+        "name": "Late registration affidavit (if after 21 days)",
+        "copyType": "Original notarized",
+        "isMandatory": false,
+        "notes": "Required only when registering more than 21 days after birth."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Registration (within 21 days)", "amount": "Free", "notes": "Includes first certified copy" },
+      { "label": "Late fee (22–30 days)", "amount": "Low statutory fee", "notes": "Check local ward tariff" },
+      { "label": "Each additional certified copy", "amount": "Nominal per copy", "notes": "Available online or at counter" }
+    ],
+    "commonMistakes": [
+      "Submitting without checking both parents' initials and surname order.",
+      "Waiting past 21 days without preparing a late-registration declaration.",
+      "Losing the acknowledgment number needed to download digital copies."
+    ],
+    "keywords": ["birth", "newborn", "baby", "certificate", "registrar", "vital", "cr-01"]
+  },
+  {
+    "id": "death_certificate",
+    "categoryId": "certificates",
+    "title": "Death Certificate Registration",
+    "summary": "File a death report and obtain official certificates required for legal and estate procedures.",
+    "department": "Vital Statistics & Civil Registration",
+    "mode": "Hybrid",
+    "estimatedDays": 5,
+    "timelineLabel": "3–7 working days",
+    "feeSummary": "Free within 21 days",
+    "isFree": true,
+    "isPopular": true,
+    "isUrgent": true,
+    "validity": "Lifetime",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Immediate family member, legal heir, or authorized hospital/crematorium representative.",
+    "steps": [
+      {
+        "id": "dc_1",
+        "order": 1,
+        "title": "Obtain medical cause of death or burial slip",
+        "description": "Collect the medical certificate from the attending hospital or the official receipt from the burial/cremation ground.",
+        "locationOrPortal": "Hospital / Crematorium Office",
+        "tip": "Keep at least two photocopies before submitting the original."
+      },
+      {
+        "id": "dc_2",
+        "order": 2,
+        "title": "Complete Form CR-02",
+        "description": "Fill in the deceased person's full name, age, permanent address, date/place of death, and applicant relationship.",
+        "locationOrPortal": "Citizen Portal or Ward Registrar",
+        "tip": "Ensure details match pension, bank, and property records."
+      },
+      {
+        "id": "dc_3",
+        "order": 3,
+        "title": "Submit documents & track verification",
+        "description": "Upload scanned documents online or submit them at the Vital Statistics counter and keep the receipt number.",
+        "locationOrPortal": "Zonal Registrar Counter",
+        "tip": "Bring original IDs when visiting in person for spot verification."
+      },
+      {
+        "id": "dc_4",
+        "order": 4,
+        "title": "Collect multiple certified copies",
+        "description": "Download the digitally signed copy or collect stamped originals for banks, insurers, and property mutation.",
+        "locationOrPortal": "Citizen Portal / Registrar Office",
+        "tip": "Ordering 4–5 copies upfront saves return visits."
+      }
+    ],
+    "documents": [
+      {
+        "id": "dc_d1",
+        "name": "Medical cause-of-death certificate or crematorium receipt",
+        "copyType": "Original + Photocopy",
+        "isMandatory": true,
+        "notes": "Issued by doctor, hospital, or authorized ground."
+      },
+      {
+        "id": "dc_d2",
+        "name": "ID proof of the deceased",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "National ID, passport, or voter card."
+      },
+      {
+        "id": "dc_d3",
+        "name": "ID proof of applicant",
+        "copyType": "Self-attested photocopy",
+        "isMandatory": true,
+        "notes": "Required for verification and receipt issuance."
+      },
+      {
+        "id": "dc_d4",
+        "name": "Proof of deceased's address",
+        "copyType": "Photocopy",
+        "isMandatory": false,
+        "notes": "Utility bill or tax receipt helps prevent mismatches."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Registration (within 21 days)", "amount": "Free", "notes": "Standard municipal service" },
+      { "label": "Extra certified copies", "amount": "Nominal per copy", "notes": "Payable at counter or online" }
+    ],
+    "commonMistakes": [
+      "Mismatched spelling between hospital slip and national ID.",
+      "Ordering only one copy when banks and insurers require originals."
+    ],
+    "keywords": ["death", "certificate", "funeral", "crematorium", "estate", "cr-02"]
+  },
+  {
+    "id": "property_tax_payment",
+    "categoryId": "property_tax",
+    "title": "Property Tax Self-Assessment & Payment",
+    "summary": "Calculate annual property tax, check rebates for early payment, and download your official tax receipt.",
+    "department": "Revenue & Property Tax",
+    "mode": "Online",
+    "estimatedDays": 1,
+    "timelineLabel": "Instant – 1 working day",
+    "feeSummary": "Varies by property area",
+    "isFree": false,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "1 Financial Year",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Registered residential, commercial, or vacant-land property owners inside municipal boundaries.",
+    "steps": [
+      {
+        "id": "pt_1",
+        "order": 1,
+        "title": "Locate your Property ID / Assessment Number",
+        "description": "Find the unique Property ID printed at the top of any previous tax receipt or demand notice.",
+        "locationOrPortal": "Previous receipt / Revenue Portal",
+        "tip": "If you are a first-time owner, apply for a new assessment first."
+      },
+      {
+        "id": "pt_2",
+        "order": 2,
+        "title": "Review property details & usage category",
+        "description": "Confirm floor area, number of floors, construction type, and whether usage is owner-occupied, rented, or commercial.",
+        "locationOrPortal": "Municipal Tax Portal",
+        "tip": "Check early-payment rebates (commonly 5%–10% if paid in Q1)."
+      },
+      {
+        "id": "pt_3",
+        "order": 3,
+        "title": "Clear any pending arrears",
+        "description": "Verify previous financial years are settled to avoid compounding monthly interest penalties.",
+        "locationOrPortal": "Tax Ledger View",
+        "tip": "Screenshot the ledger before making online payment."
+      },
+      {
+        "id": "pt_4",
+        "order": 4,
+        "title": "Pay online or at an authorized bank counter",
+        "description": "Complete payment via card, net banking, UPI/wallet, or municipal cashier desk.",
+        "locationOrPortal": "Online Payment Gateway / Cash Counter",
+        "tip": "Wait for the official municipal receipt—bank debits alone are not proof."
+      },
+      {
+        "id": "pt_5",
+        "order": 5,
+        "title": "Save and archive the PDF receipt",
+        "description": "Download the stamped receipt showing the assessment year and transaction ID.",
+        "locationOrPortal": "Receipt History",
+        "tip": "Store copies in cloud or local storage for home loans and resale."
+      }
+    ],
+    "documents": [
+      {
+        "id": "pt_d1",
+        "name": "Previous property tax receipt or Property ID",
+        "copyType": "Digital PDF / Photocopy",
+        "isMandatory": true,
+        "notes": "Used to retrieve your current assessment ledger."
+      },
+      {
+        "id": "pt_d2",
+        "name": "Owner ID proof (for counter visits)",
+        "copyType": "Original",
+        "isMandatory": false,
+        "notes": "Only required when updating contact details or applying for exemptions."
+      },
+      {
+        "id": "pt_d3",
+        "name": "Built-up area statement (for reassessments)",
+        "copyType": "Self-attested photocopy",
+        "isMandatory": false,
+        "notes": "Needed if you added floors or converted usage."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Annual municipal tax", "amount": "Zone & area based", "notes": "Calculated from floor area, age, and usage" },
+      { "label": "Early payment rebate", "amount": "Often 5%–10% off", "notes": "Available before annual deadline" },
+      { "label": "Late payment penalty", "amount": "Monthly interest", "notes": "Charged after due date" }
+    ],
+    "commonMistakes": [
+      "Paying under the wrong zone or outdated Property ID.",
+      "Closing the browser before downloading the stamped receipt."
+    ],
+    "keywords": ["property", "tax", "house", "revenue", "assessment", "rebate", "receipt"]
+  },
+  {
+    "id": "property_mutation",
+    "categoryId": "property_tax",
+    "title": "Property Title Mutation (Name Transfer)",
+    "summary": "Update municipal tax records after purchasing, inheriting, or receiving a property by gift.",
+    "department": "Revenue & Property Tax",
+    "mode": "Hybrid",
+    "estimatedDays": 21,
+    "timelineLabel": "15–30 working days",
+    "feeSummary": "Standard processing fee",
+    "isFree": false,
+    "isPopular": false,
+    "isUrgent": false,
+    "validity": "Until next ownership transfer",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "New property owner, legal heir, or donee holding a registered transfer deed.",
+    "steps": [
+      {
+        "id": "pm_1",
+        "order": 1,
+        "title": "Clear all existing tax dues",
+        "description": "Obtain a no-dues status by paying any outstanding property tax balances on the current Property ID.",
+        "locationOrPortal": "Revenue Portal / Tax Counter",
+        "tip": "Applications with pending arrears are automatically placed on hold."
+      },
+      {
+        "id": "pm_2",
+        "order": 2,
+        "title": "Submit Form PT-04 with deed copies",
+        "description": "File the mutation form online or at the Zonal Revenue Office along with sale/inheritance documents.",
+        "locationOrPortal": "Zonal Revenue Office",
+        "tip": "Attach an indemnity bond when transferring through inheritance."
+      },
+      {
+        "id": "pm_3",
+        "order": 3,
+        "title": "Pay mutation fee & await inspection",
+        "description": "Pay the applicable transfer fee and respond if the revenue inspector schedules a brief site check.",
+        "locationOrPortal": "Revenue Counter / Property Site",
+        "tip": "Keep phone notifications active during verification week."
+      },
+      {
+        "id": "pm_4",
+        "order": 4,
+        "title": "Receive updated mutation certificate",
+        "description": "Verify the updated owner name reflects on the next tax demand bill.",
+        "locationOrPortal": "Revenue Portal / Office",
+        "tip": "Mutation updates tax records—it does not replace a registered sale deed."
+      }
+    ],
+    "documents": [
+      {
+        "id": "pm_d1",
+        "name": "Registered sale deed / gift deed / will",
+        "copyType": "Certified photocopy",
+        "isMandatory": true,
+        "notes": "Bring original for verification if summoned."
+      },
+      {
+        "id": "pm_d2",
+        "name": "Latest paid property tax receipt",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Shows zero pending arrears."
+      },
+      {
+        "id": "pm_d3",
+        "name": "Buyer/heir government ID proof",
+        "copyType": "Self-attested photocopy",
+        "isMandatory": true,
+        "notes": "Required for every co-owner listed on the deed."
+      },
+      {
+        "id": "pm_d4",
+        "name": "Death certificate & succession proof (inheritance only)",
+        "copyType": "Photocopy",
+        "isMandatory": false,
+        "notes": "Mandatory when mutation is based on inheritance."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Mutation processing fee", "amount": "Fixed or % slab", "notes": "Depends on municipal bylaws" },
+      { "label": "Certified mutation extract", "amount": "Nominal fee", "notes": "Issued upon approval" }
+    ],
+    "commonMistakes": [
+      "Assuming mutation alone establishes legal ownership without a registered deed.",
+      "Applying while old owner's property tax arrears remain unpaid."
+    ],
+    "keywords": ["mutation", "name transfer", "title", "deed", "owner", "inheritance"]
+  },
+  {
+    "id": "new_water_connection",
+    "categoryId": "water",
+    "title": "New Domestic Water Connection",
+    "summary": "Apply for a new municipal drinking-water line, meter installation, and service activation.",
+    "department": "Water Supply & Sewerage",
+    "mode": "Hybrid",
+    "estimatedDays": 14,
+    "timelineLabel": "10–21 working days",
+    "feeSummary": "Connection + meter deposit",
+    "isFree": false,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "Active while billed",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Homeowner or authorized tenant with proof of occupancy and road frontage.",
+    "steps": [
+      {
+        "id": "wc_1",
+        "order": 1,
+        "title": "Verify water-main availability",
+        "description": "Confirm that a municipal distribution line runs adjacent to your street or lane.",
+        "locationOrPortal": "Zonal Water Works Desk",
+        "tip": "Ask neighbors for their consumer number to confirm the zone code."
+      },
+      {
+        "id": "wc_2",
+        "order": 2,
+        "title": "Fill out Form WS-01 application",
+        "description": "Submit the domestic connection request with property proof, ID, and site sketch.",
+        "locationOrPortal": "Water Portal / Service Center",
+        "tip": "Indicate exact pipe diameter needed (standard domestic is 15 mm)."
+      },
+      {
+        "id": "wc_3",
+        "order": 3,
+        "title": "Site inspection by junior engineer",
+        "description": "An engineer visits to measure road distance, pipe alignment, and meter chamber position.",
+        "locationOrPortal": "Applicant Property",
+        "tip": "Ensure someone is home during the scheduled inspection slot."
+      },
+      {
+        "id": "wc_4",
+        "order": 4,
+        "title": "Pay demand note & road-cutting fee",
+        "description": "After approval, pay the official connection estimate, meter cost, and restoration charge.",
+        "locationOrPortal": "Municipal Treasury / Portal",
+        "tip": "Never pay informal fees directly to field staff."
+      },
+      {
+        "id": "wc_5",
+        "order": 5,
+        "title": "Installation & consumer ID activation",
+        "description": "Authorized plumbers connect the main line, install a sealed meter, and issue your consumer ID.",
+        "locationOrPortal": "Applicant Property / Billing Portal",
+        "tip": "Record the initial meter reading on day one."
+      }
+    ],
+    "documents": [
+      {
+        "id": "wc_d1",
+        "name": "Proof of property ownership or lease NOC",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Tenants must attach owner's No Objection Certificate."
+      },
+      {
+        "id": "wc_d2",
+        "name": "Latest property tax receipt",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Confirms registered address and municipal assessment."
+      },
+      {
+        "id": "wc_d3",
+        "name": "Applicant government photo ID",
+        "copyType": "Self-attested photocopy",
+        "isMandatory": true,
+        "notes": "Matches applicant name on Form WS-01."
+      },
+      {
+        "id": "wc_d4",
+        "name": "Simple site / plumbing layout sketch",
+        "copyType": "Drawing / PDF",
+        "isMandatory": false,
+        "notes": "Shows preferred entry point for the water meter."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Application & inspection fee", "amount": "Small fixed fee", "notes": "Non-refundable" },
+      { "label": "Connection & meter deposit", "amount": "Pipe-size dependent", "notes": "Issued via formal demand note" },
+      { "label": "Road restoration charge", "amount": "If excavation needed", "notes": "Per meter of trenching" }
+    ],
+    "commonMistakes": [
+      "Hiring an unauthorized plumber to tap into the municipal main line.",
+      "Applying without the owner's NOC when renting."
+    ],
+    "keywords": ["water", "connection", "pipe", "meter", "tap", "supply", "ws-01"]
+  },
+  {
+    "id": "water_leak_complaint",
+    "categoryId": "water",
+    "title": "Water Leakage or Low Pressure Complaint",
+    "summary": "Report burst pipes, dirty water supply, or low street pressure for rapid maintenance dispatch.",
+    "department": "Water Supply & Sewerage",
+    "mode": "Online",
+    "estimatedDays": 2,
+    "timelineLabel": "24–48 hours",
+    "feeSummary": "Free civic service",
+    "isFree": true,
+    "isPopular": false,
+    "isUrgent": true,
+    "validity": "Per ticket",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Any resident observing supply interruption, contamination, or pipeline leakage.",
+    "steps": [
+      {
+        "id": "wl_1",
+        "order": 1,
+        "title": "Document the issue clearly",
+        "description": "Note the exact street address, nearest pole or landmark, and capture a clear photo if water is leaking or discolored.",
+        "locationOrPortal": "On site",
+        "tip": "Include your consumer ID if the issue is limited to one house."
+      },
+      {
+        "id": "wl_2",
+        "order": 2,
+        "title": "Submit grievance ticket or call helpline",
+        "description": "Log a Water Supply ticket via the grievance portal or call the 24/7 Water Emergency Helpline.",
+        "locationOrPortal": "Grievance Portal / Helpline 1916",
+        "tip": "Mark contamination or burst mains as 'Urgent'."
+      },
+      {
+        "id": "wl_3",
+        "order": 3,
+        "title": "Track ticket & confirm repair",
+        "description": "Keep the ticket number and verify the repair crew resolved the leak before closing the ticket.",
+        "locationOrPortal": "Grievance Status Tracker",
+        "tip": "Re-open within 48 hours if pressure remains low."
+      }
+    ],
+    "documents": [
+      {
+        "id": "wl_d1",
+        "name": "Consumer account number (if household issue)",
+        "copyType": "Digital reference",
+        "isMandatory": false,
+        "notes": "Speeds up billing/valve lookup."
+      },
+      {
+        "id": "wl_d2",
+        "name": "Photo of leak or water sample",
+        "copyType": "Digital image",
+        "isMandatory": false,
+        "notes": "Helps dispatch the right crew on the first visit."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Municipal main repair", "amount": "Free", "notes": "Public line maintenance is fully covered" }
+    ],
+    "commonMistakes": [
+      "Reporting 'no water' without mentioning the street landmark or ward number.",
+      "Closing the ticket before running the tap for 5 minutes to verify clarity."
+    ],
+    "keywords": ["leak", "pipe", "burst", "water", "pressure", "dirty", "sewage", "1916"]
+  },
+  {
+    "id": "trade_license_new",
+    "categoryId": "business",
+    "title": "New Trade License Application",
+    "summary": "Obtain municipal permission to legally operate a shop, cafe, workshop, or commercial office.",
+    "department": "Trade & Licensing",
+    "mode": "Online",
+    "estimatedDays": 10,
+    "timelineLabel": "7–15 working days",
+    "feeSummary": "Category & area slab",
+    "isFree": false,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "1 Year (renewable)",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Business owner, partner, or director operating from a permitted commercial premises.",
+    "steps": [
+      {
+        "id": "tl_1",
+        "order": 1,
+        "title": "Confirm premises zoning",
+        "description": "Verify the address permits your specific business activity (retail, food, storage, clinic, etc.).",
+        "locationOrPortal": "Licensing Desk / Zoning Map",
+        "tip": "Food businesses also need food-safety registration."
+      },
+      {
+        "id": "tl_2",
+        "order": 2,
+        "title": "Prepare safety & occupancy proofs",
+        "description": "Gather lease/ownership proof, latest tax receipt, ID proof, and fire/hygiene clearance if applicable.",
+        "locationOrPortal": "Document Preparation",
+        "tip": "Display your trade license prominently once issued."
+      },
+      {
+        "id": "tl_3",
+        "order": 3,
+        "title": "Submit Form TL-01 online",
+        "description": "Create your business entry on the municipal licensing portal, pick the trade code, and upload PDFs.",
+        "locationOrPortal": "Business Licensing Portal",
+        "tip": "Keep file sizes under 2 MB per document."
+      },
+      {
+        "id": "tl_4",
+        "order": 4,
+        "title": "Complete inspection (if triggered)",
+        "description": "Higher-risk trades (restaurants, workshops, warehouses) may receive a brief health/fire safety check.",
+        "locationOrPortal": "Business Premises",
+        "tip": "Have fire extinguishers and waste bins installed beforehand."
+      },
+      {
+        "id": "tl_5",
+        "order": 5,
+        "title": "Pay annual fee & download license",
+        "description": "Settle the slab-based fee and print the QR-coded trade license certificate.",
+        "locationOrPortal": "Portal Dashboard",
+        "tip": "Set a reminder 30 days before expiry for penalty-free renewal."
+      }
+    ],
+    "documents": [
+      {
+        "id": "tl_d1",
+        "name": "Premises ownership deed or registered lease",
+        "copyType": "Digital PDF",
+        "isMandatory": true,
+        "notes": "Include landlord NOC if leased."
+      },
+      {
+        "id": "tl_d2",
+        "name": "Property tax receipt for business unit",
+        "copyType": "Photocopy / PDF",
+        "isMandatory": true,
+        "notes": "Should reflect commercial usage."
+      },
+      {
+        "id": "tl_d3",
+        "name": "Applicant ID & business registration proof",
+        "copyType": "Self-attested PDF",
+        "isMandatory": true,
+        "notes": "Sole proprietor ID or company incorporation papers."
+      },
+      {
+        "id": "tl_d4",
+        "name": "Fire safety / hygiene NOC",
+        "copyType": "Certificate PDF",
+        "isMandatory": false,
+        "notes": "Required for food stalls, clinics, gyms, and large shops."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Annual license fee", "amount": "Based on trade & sq. ft.", "notes": "Small retail shops fall in the lowest slab" },
+      { "label": "Late renewal surcharge", "amount": "Percentage penalty", "notes": "Applies after annual expiry date" }
+    ],
+    "commonMistakes": [
+      "Selecting the wrong trade category code during online submission.",
+      "Operating from a purely residential building without checking zoning rules."
+    ],
+    "keywords": ["trade", "license", "shop", "business", "permit", "commercial", "tl-01"]
+  },
+  {
+    "id": "trade_license_renewal",
+    "categoryId": "business",
+    "title": "Annual Trade License Renewal",
+    "summary": "Renew an existing municipal business license before expiry to avoid fines or suspension.",
+    "department": "Trade & Licensing",
+    "mode": "Online",
+    "estimatedDays": 2,
+    "timelineLabel": "1–3 working days",
+    "feeSummary": "Standard annual slab",
+    "isFree": false,
+    "isPopular": false,
+    "isUrgent": false,
+    "validity": "1 Year",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Existing license holders with unchanged business activity and cleared dues.",
+    "steps": [
+      {
+        "id": "tr_1",
+        "order": 1,
+        "title": "Look up existing license number",
+        "description": "Enter your current trade license number on the portal to pre-fill business details.",
+        "locationOrPortal": "Business Licensing Portal",
+        "tip": "Apply 30 days ahead of the expiry date."
+      },
+      {
+        "id": "tr_2",
+        "order": 2,
+        "title": "Confirm unchanged details & tax status",
+        "description": "Verify owner name, floor area, and premises address remain accurate with no unpaid tax dues.",
+        "locationOrPortal": "Self-declaration screen",
+        "tip": "If shifting location, apply for an amendment instead."
+      },
+      {
+        "id": "tr_3",
+        "order": 3,
+        "title": "Pay renewal fee & download updated certificate",
+        "description": "Complete payment and replace the printed copy displayed at your shop entrance.",
+        "locationOrPortal": "Portal Dashboard",
+        "tip": "Save the PDF copy for vendor and bank renewals."
+      }
+    ],
+    "documents": [
+      {
+        "id": "tr_d1",
+        "name": "Previous year trade license copy",
+        "copyType": "Digital PDF",
+        "isMandatory": true,
+        "notes": "Contains the license number for auto-lookup."
+      },
+      {
+        "id": "tr_d2",
+        "name": "Latest commercial property tax receipt",
+        "copyType": "Digital PDF",
+        "isMandatory": true,
+        "notes": "Proves no outstanding municipal dues."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Annual renewal fee", "amount": "Same slab as trade type", "notes": "Multi-year option available in some zones" }
+    ],
+    "commonMistakes": [
+      "Waiting past the expiry window and triggering late penalties."
+    ],
+    "keywords": ["renew", "trade", "license", "expiry", "business", "shop"]
+  },
+  {
+    "id": "building_plan_approval",
+    "categoryId": "building",
+    "title": "Residential Building Plan Approval",
+    "summary": "Submit architectural drawings and obtain formal construction permission before breaking ground.",
+    "department": "Town Planning & Building Control",
+    "mode": "Hybrid",
+    "estimatedDays": 30,
+    "timelineLabel": "20–45 working days",
+    "feeSummary": "Plot & built-up area based",
+    "isFree": false,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "3 Years to commence",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Registered plot owner submitting plans prepared by a licensed architect or structural engineer.",
+    "steps": [
+      {
+        "id": "bp_1",
+        "order": 1,
+        "title": "Engage a licensed architect/engineer",
+        "description": "Prepare setback-compliant floor plans, elevation, drainage, and structural drawings.",
+        "locationOrPortal": "Licensed Professional",
+        "tip": "Ask for CAD/PDF copies formatted per municipal layer standards."
+      },
+      {
+        "id": "bp_2",
+        "order": 2,
+        "title": "Check zoning & setback rules",
+        "description": "Verify Floor Area Ratio (FAR), height limit, parking space, and rainwater-harvesting requirements.",
+        "locationOrPortal": "Town Planning Portal",
+        "tip": "Non-compliant plans get returned immediately during scrutiny."
+      },
+      {
+        "id": "bp_3",
+        "order": 3,
+        "title": "File Form BP-01 & upload drawings",
+        "description": "Submit the application online with ownership deed, tax receipt, and architect declarations.",
+        "locationOrPortal": "Building Plan Portal",
+        "tip": "Save the automated scrutiny checklist report."
+      },
+      {
+        "id": "bp_4",
+        "order": 4,
+        "title": "Site verification & scrutiny payment",
+        "description": "Allow the building inspector to verify plot dimensions, then pay scrutiny/development fees.",
+        "locationOrPortal": "Plot Site / Municipal Treasury",
+        "tip": "Keep plot boundary pegs clearly visible."
+      },
+      {
+        "id": "bp_5",
+        "order": 5,
+        "title": "Receive sanctioned building permit",
+        "description": "Display a copy of the permit board at the construction site before starting excavation.",
+        "locationOrPortal": "Town Planning Office / Portal",
+        "tip": "Apply for an Occupancy Certificate once construction finishes."
+      }
+    ],
+    "documents": [
+      {
+        "id": "bp_d1",
+        "name": "Ownership deed & survey map",
+        "copyType": "Certified photocopy",
+        "isMandatory": true,
+        "notes": "Boundaries must match physical plot."
+      },
+      {
+        "id": "bp_d2",
+        "name": "Architectural & structural drawing set",
+        "copyType": "Signed PDF + print",
+        "isMandatory": true,
+        "notes": "Signed by a licensed architect/engineer."
+      },
+      {
+        "id": "bp_d3",
+        "name": "Latest land / property tax receipt",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Confirms zero tax arrears."
+      },
+      {
+        "id": "bp_d4",
+        "name": "Soil test report (for 3+ floors)",
+        "copyType": "Certified report",
+        "isMandatory": false,
+        "notes": "Mandatory for multi-story or soft-soil plots."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Plan scrutiny fee", "amount": "Per sq. meter", "notes": "Paid at submission" },
+      { "label": "Development & permit charge", "amount": "Slab based", "notes": "Paid after technical clearance" }
+    ],
+    "commonMistakes": [
+      "Starting excavation before receiving the formal sanctioned permit.",
+      "Ignoring front/side setback or rainwater-harvesting rules."
+    ],
+    "keywords": ["building", "permit", "plan", "construction", "house", "architect", "bp-01"]
+  },
+  {
+    "id": "garbage_civic_complaint",
+    "categoryId": "waste",
+    "title": "Waste Pickup, Streetlight & Road Complaint",
+    "summary": "Log neighborhood civic issues such as missed garbage collection, broken streetlights, or potholes.",
+    "department": "Sanitation & Public Works",
+    "mode": "Online",
+    "estimatedDays": 3,
+    "timelineLabel": "1–5 working days",
+    "feeSummary": "Free civic service",
+    "isFree": true,
+    "isPopular": true,
+    "isUrgent": false,
+    "validity": "Per ticket",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Any resident or community association reporting public civic maintenance issues.",
+    "steps": [
+      {
+        "id": "gc_1",
+        "order": 1,
+        "title": "Identify exact location & issue type",
+        "description": "Note the ward number, street name, nearest landmark, or pole ID (for streetlight outages).",
+        "locationOrPortal": "On site",
+        "tip": "Taking a daytime photo helps maintenance teams find the exact spot."
+      },
+      {
+        "id": "gc_2",
+        "order": 2,
+        "title": "Submit grievance ticket",
+        "description": "Select the matching department (Sanitation, Electrical, or Roads) and submit via portal or helpline.",
+        "locationOrPortal": "Citizen Grievance Portal",
+        "tip": "File separate tickets for unrelated problems so each goes to the right crew."
+      },
+      {
+        "id": "gc_3",
+        "order": 3,
+        "title": "Monitor SLA & confirm closure",
+        "description": "Check progress using the complaint ID. Escalate to the Zonal Officer if unresolved after 5 days.",
+        "locationOrPortal": "Ticket Tracker / Ward Office",
+        "tip": "Rate service quality after resolution to help prioritize ward budgets."
+      }
+    ],
+    "documents": [
+      {
+        "id": "gc_d1",
+        "name": "Photo of issue location",
+        "copyType": "Digital image",
+        "isMandatory": false,
+        "notes": "Recommended for faster crew routing."
+      },
+      {
+        "id": "gc_d2",
+        "name": "Pole number / street landmark",
+        "copyType": "Text note",
+        "isMandatory": true,
+        "notes": "Painted on most municipal streetlight poles."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Grievance filing & public repair", "amount": "Free", "notes": "Covered by municipal budget" }
+    ],
+    "commonMistakes": [
+      "Combining garbage, pothole, and water issues into a single ticket.",
+      "Omitting a nearby landmark or pole number."
+    ],
+    "keywords": ["garbage", "waste", "trash", "streetlight", "pothole", "road", "complaint", "grievance"]
+  },
+  {
+    "id": "senior_citizen_card",
+    "categoryId": "welfare",
+    "title": "Municipal Senior Citizen Service Card",
+    "summary": "Apply for a civic ID granting priority counters, library access, and transit/health concessions.",
+    "department": "Social Welfare & Community Services",
+    "mode": "In-Person",
+    "estimatedDays": 7,
+    "timelineLabel": "5–10 working days",
+    "feeSummary": "Free",
+    "isFree": true,
+    "isPopular": false,
+    "isUrgent": false,
+    "validity": "Lifetime",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Residents aged 60 years and above living within municipal boundaries.",
+    "steps": [
+      {
+        "id": "sc_1",
+        "order": 1,
+        "title": "Prepare age & address documents",
+        "description": "Gather a government ID showing date of birth, local address proof, and two passport photos.",
+        "locationOrPortal": "Home preparation",
+        "tip": "Family members can assist in filling out the form."
+      },
+      {
+        "id": "sc_2",
+        "order": 2,
+        "title": "Visit Welfare Help Desk",
+        "description": "Submit Form SW-01 at the priority Senior Citizen Counter in your Zonal Office.",
+        "locationOrPortal": "Ward Welfare Counter",
+        "tip": "Morning hours (9:30 AM – 11:30 AM) usually have the shortest queues."
+      },
+      {
+        "id": "sc_3",
+        "order": 3,
+        "title": "Verify photo & collect laminated card",
+        "description": "Return on the pickup date shown on your slip—or opt for home delivery if available for mobility-impaired applicants.",
+        "locationOrPortal": "Ward Welfare Counter",
+        "tip": "Keep emergency contact phone number printed clearly on the card back."
+      }
+    ],
+    "documents": [
+      {
+        "id": "sc_d1",
+        "name": "Proof of age (60+ years)",
+        "copyType": "Original + Photocopy",
+        "isMandatory": true,
+        "notes": "Passport, national ID, birth record, or pension card."
+      },
+      {
+        "id": "sc_d2",
+        "name": "Local residential address proof",
+        "copyType": "Photocopy",
+        "isMandatory": true,
+        "notes": "Utility bill, lease, or tax receipt."
+      },
+      {
+        "id": "sc_d3",
+        "name": "Passport-size color photographs (2 copies)",
+        "copyType": "Original prints",
+        "isMandatory": true,
+        "notes": "Plain light background."
+      },
+      {
+        "id": "sc_d4",
+        "name": "Blood group & emergency contact note",
+        "copyType": "Written note",
+        "isMandatory": false,
+        "notes": "Printed on the back of the card for safety."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Application & laminated card", "amount": "Free", "notes": "No processing fee for eligible seniors" }
+    ],
+    "commonMistakes": [
+      "Forgetting to bring two passport photos or emergency contact details."
+    ],
+    "keywords": ["senior", "citizen", "elderly", "welfare", "pension", "card", "concession", "sw-01"]
+  },
+  {
+    "id": "bulk_waste_pickup",
+    "categoryId": "waste",
+    "title": "Bulk Waste & Construction Debris Pickup",
+    "summary": "Schedule a municipal tipper truck to remove old furniture, garden waste, or minor renovation debris.",
+    "department": "Sanitation & Public Works",
+    "mode": "Online",
+    "estimatedDays": 4,
+    "timelineLabel": "2–5 working days",
+    "feeSummary": "Nominal per load",
+    "isFree": false,
+    "isPopular": false,
+    "isUrgent": false,
+    "validity": "Single scheduled pickup",
+    "lastVerified": "Sample Guide v1.0",
+    "eligibility": "Residents or housing societies with bagged/stacked non-hazardous waste.",
+    "steps": [
+      {
+        "id": "bw_1",
+        "order": 1,
+        "title": "Separate recyclable, organic, and debris items",
+        "description": "Bag loose rubble securely and keep hazardous items (paint, batteries, e-waste) separate.",
+        "locationOrPortal": "Home / Collection Point",
+        "tip": "Do not block pedestrian footpaths or stormwater drains."
+      },
+      {
+        "id": "bw_2",
+        "order": 2,
+        "title": "Book a pickup slot",
+        "description": "Select estimated load size (half-load or full-load) and preferred morning slot via the sanitation portal.",
+        "locationOrPortal": "Sanitation Booking Portal",
+        "tip": "Upload a quick photo so the right vehicle arrives."
+      },
+      {
+        "id": "bw_3",
+        "order": 3,
+        "title": "Confirm pickup & save receipt",
+        "description": "Pay the published load fee online and confirm clearance when the vehicle finishes.",
+        "locationOrPortal": "Portal / Curbside",
+        "tip": "Avoid illegal dumping fines by keeping the booking slip."
+      }
+    ],
+    "documents": [
+      {
+        "id": "bw_d1",
+        "name": "Photo of stacked waste / debris",
+        "copyType": "Digital image",
+        "isMandatory": false,
+        "notes": "Helps estimate vehicle size."
+      },
+      {
+        "id": "bw_d2",
+        "name": "Address & contact phone number",
+        "copyType": "Digital entry",
+        "isMandatory": true,
+        "notes": "Truck driver calls 15 minutes before arrival."
+      }
+    ],
+    "feeBreakdown": [
+      { "label": "Garden waste / small furniture", "amount": "Low flat fee", "notes": "Free during seasonal civic drives" },
+      { "label": "Construction debris load", "amount": "Per cubic meter / trip", "notes": "Official receipt issued online" }
+    ],
+    "commonMistakes": [
+      "Mixing hazardous paints or e-waste with demolition rubble."
+    ],
+    "keywords": ["bulk", "waste", "debris", "rubble", "furniture", "pickup", "renovation"]
+  }
+]

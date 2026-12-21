@@ -1,0 +1,149 @@
+{
+  "faqs": [
+    {
+      "id": "faq_1",
+      "topic": "General",
+      "question": "Do I need an account or login to use Urbania?",
+      "answer": "No. Urbania is fully offline-first and stores all checklists, bookmarks, notes, and reminders directly on your device."
+    },
+    {
+      "id": "faq_2",
+      "topic": "Certificates",
+      "question": "What if I miss the 21-day free window for birth or death registration?",
+      "answer": "You can still register by attaching a late-registration declaration/affidavit and paying a statutory late fee. Contact your Zonal Registrar for the exact slab."
+    },
+    {
+      "id": "faq_3",
+      "topic": "Property Tax",
+      "question": "Is property tax mutation the same as legal ownership?",
+      "answer": "No. Mutation updates the municipality's tax billing ledger to your name. Always rely on your registered sale/gift deed for legal ownership proof."
+    },
+    {
+      "id": "faq_4",
+      "topic": "Water",
+      "question": "Can a tenant apply for a new water connection?",
+      "answer": "Yes, in most municipalities tenants can apply by attaching a valid lease agreement plus a signed No Objection Certificate (NOC) from the property owner."
+    },
+    {
+      "id": "faq_5",
+      "topic": "Business",
+      "question": "Can I apply for a trade license before opening my shop?",
+      "answer": "Yes. Filing once your lease is signed helps ensure the license is ready before opening day."
+    },
+    {
+      "id": "faq_6",
+      "topic": "Complaints",
+      "question": "How long should a pothole or streetlight complaint take?",
+      "answer": "Most civic service SLAs target 24–48 hours for streetlights and water leaks, and 3–5 working days for minor road patching or missed garbage pickup."
+    }
+  ],
+  "forms": [
+    {
+      "code": "Form CR-01",
+      "title": "Birth Registration & Certified Copy Form",
+      "department": "Vital Statistics",
+      "purpose": "Register newborn births or request additional certified copies.",
+      "whereToGet": "Citizen Portal or Ward Service Desk"
+    },
+    {
+      "code": "Form CR-02",
+      "title": "Death Registration Form",
+      "department": "Vital Statistics",
+      "purpose": "Report a death and request official certificates.",
+      "whereToGet": "Hospital Desk, Portal, or Registrar Office"
+    },
+    {
+      "code": "Form PT-04",
+      "title": "Property Tax Mutation Application",
+      "department": "Revenue & Tax",
+      "purpose": "Transfer municipal tax assessment records to a new owner.",
+      "whereToGet": "Zonal Revenue Office / Tax Portal"
+    },
+    {
+      "code": "Form WS-01",
+      "title": "Domestic Water Connection Request",
+      "department": "Water Supply",
+      "purpose": "Request a new drinking-water pipeline and meter.",
+      "whereToGet": "Water Works Desk / Portal"
+    },
+    {
+      "code": "Form TL-01",
+      "title": "New Trade License Application",
+      "department": "Trade & Licensing",
+      "purpose": "Apply for municipal commercial operating permission.",
+      "whereToGet": "Business Licensing Portal"
+    },
+    {
+      "code": "Form BP-01",
+      "title": "Building Plan Sanction Form",
+      "department": "Town Planning",
+      "purpose": "Submit residential architectural drawings for approval.",
+      "whereToGet": "Town Planning Office / Portal"
+    },
+    {
+      "code": "Form SW-01",
+      "title": "Senior Citizen Service Card Form",
+      "department": "Social Welfare",
+      "purpose": "Enroll residents aged 60+ for priority civic services.",
+      "whereToGet": "Ward Welfare Help Desk"
+    }
+  ],
+  "holidays": [
+    { "dateLabel": "Jan 1", "name": "New Year's Day", "officeStatus": "Closed (Emergency teams active)" },
+    { "dateLabel": "Jan 26", "name": "Republic / Civic Foundation Day", "officeStatus": "Closed" },
+    { "dateLabel": "May 1", "name": "Labor / Workers' Day", "officeStatus": "Closed" },
+    { "dateLabel": "Aug 15", "name": "Independence Day", "officeStatus": "Closed" },
+    { "dateLabel": "Oct 2", "name": "Community Service Day", "officeStatus": "Closed (Sanitation drives open)" },
+    { "dateLabel": "Dec 25", "name": "Winter Public Holiday", "officeStatus": "Closed (Emergency teams active)" }
+  ],
+  "emergencyContacts": [
+    {
+      "id": "em_civic",
+      "title": "Civic Grievance Helpline",
+      "number": "155304",
+      "category": "Civic",
+      "availability": "24/7",
+      "description": "Missed waste pickup, streetlight outages, fallen trees, and general municipal issues."
+    },
+    {
+      "id": "em_water",
+      "title": "Water & Sewerage Emergency",
+      "number": "1916",
+      "category": "Water",
+      "availability": "24/7",
+      "description": "Burst mains, water contamination, severe flooding, or open manhole hazards."
+    },
+    {
+      "id": "em_fire",
+      "title": "Fire & Rescue Services",
+      "number": "101",
+      "category": "Emergency",
+      "availability": "24/7",
+      "description": "Immediate dispatch for fires, smoke hazards, or rescue emergencies."
+    },
+    {
+      "id": "em_ambulance",
+      "title": "Medical Ambulance",
+      "number": "108",
+      "category": "Emergency",
+      "availability": "24/7",
+      "description": "Emergency medical assistance and hospital transport."
+    },
+    {
+      "id": "em_power",
+      "title": "Power & Electrical Hazard",
+      "number": "1912",
+      "category": "Utility",
+      "availability": "24/7",
+      "description": "Downed power lines, sparking transformers, or neighborhood outages."
+    },
+    {
+      "id": "em_senior",
+      "title": "Senior Citizen & Welfare Support",
+      "number": "14567",
+      "category": "Welfare",
+      "availability": "8:00 AM – 8:00 PM",
+      "description": "Guidance, safety assistance, and civic helpdesk support for older adults."
+    }
+  ]
+}

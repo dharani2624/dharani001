@@ -1,0 +1,102 @@
+[
+  {
+    "id": "hq_civic_center",
+    "name": "Urbania Municipal Headquarters",
+    "zone": "Central Zone",
+    "type": "Headquarters",
+    "address": "1 Civic Plaza, Main Town Hall Road, Central District",
+    "landmark": "Opposite Central Library",
+    "phone": "+1-555-0100",
+    "email": "helpdesk@urbania.example.gov",
+    "openHour": 9,
+    "closeHour": 17,
+    "workingWeekdays": [1, 2, 3, 4, 5],
+    "hoursLabel": "Mon–Fri, 9:00 AM – 5:00 PM",
+    "services": [
+      "Birth & Death Registrar",
+      "Property Tax & Mutation",
+      "Town Planning & Building Control",
+      "Commissioner Grievance Desk"
+    ]
+  },
+  {
+    "id": "north_zonal",
+    "name": "North Zone Citizen Service Center",
+    "zone": "North Zone",
+    "type": "Zonal Office",
+    "address": "48 Parkview Avenue, North Sector 4",
+    "landmark": "Near Metro Gate 2",
+    "phone": "+1-555-0112",
+    "email": "northzone@urbania.example.gov",
+    "openHour": 9,
+    "closeHour": 16,
+    "workingWeekdays": [1, 2, 3, 4, 5, 6],
+    "hoursLabel": "Mon–Sat, 9:00 AM – 4:00 PM",
+    "services": [
+      "Tax Cash Counter",
+      "Water Connections",
+      "Trade License Helpdesk",
+      "Senior Citizen Welfare"
+    ]
+  },
+  {
+    "id": "south_zonal",
+    "name": "South Zone Ward & Engineering Office",
+    "zone": "South Zone",
+    "type": "Zonal Office",
+    "address": "210 Riverside Boulevard, South Sector 9",
+    "landmark": "Next to Community Health Clinic",
+    "phone": "+1-555-0124",
+    "email": "southzone@urbania.example.gov",
+    "openHour": 10,
+    "closeHour": 17,
+    "workingWeekdays": [1, 2, 3, 4, 5],
+    "hoursLabel": "Mon–Fri, 10:00 AM – 5:00 PM",
+    "services": [
+      "Sanitation & Waste Pickup",
+      "Streetlight & Road Repairs",
+      "Water Leakage Dispatch",
+      "Birth/Death Copies"
+    ]
+  },
+  {
+    "id": "east_ward_desk",
+    "name": "East Market Ward Kiosk (Wards 12–16)",
+    "zone": "East Zone",
+    "type": "Ward Office",
+    "address": "14 Station Link Road, East Market Complex",
+    "landmark": "Above Post Office",
+    "phone": "+1-555-0136",
+    "email": "eastward@urbania.example.gov",
+    "openHour": 9,
+    "closeHour": 15,
+    "workingWeekdays": [1, 2, 3, 4, 5, 6],
+    "hoursLabel": "Mon–Sat, 9:00 AM – 3:00 PM",
+    "services": [
+      "Document Verification",
+      "Trade License Renewal",
+      "Property Tax Receipts",
+      "Civic Complaints"
+    ]
+  },
+  {
+    "id": "west_water_works",
+    "name": "West Zone Water Works & Drainage Desk",
+    "zone": "West Zone",
+    "type": "Department Desk",
+    "address": "77 Reservoir Road, West Hills",
+    "landmark": "Beside Water Tower Gate",
+    "phone": "+1-555-0148",
+    "email": "waterwest@urbania.example.gov",
+    "openHour": 8,
+    "closeHour": 18,
+    "workingWeekdays": [1, 2, 3, 4, 5, 6],
+    "hoursLabel": "Mon–Sat, 8:00 AM – 6:00 PM",
+    "services": [
+      "New Water Connections",
+      "Meter Replacement",
+      "Low Pressure Complaints",
+      "Sewerage Clearance"
+    ]
+  }
+]
