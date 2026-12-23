@@ -1,20 +1,17 @@
-# Source-Code/
+# urbania
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+A new Flutter project.
 
-```powershell
-cd Source-Code
-flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
-```
+## Getting Started
 
-## Starting a new project here
+This project is a starting point for a Flutter application.
 
-If this folder is empty, scaffold the app in place:
+A few resources to get you started if this is your first Flutter project:
 
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

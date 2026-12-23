@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
+import 'directory_screen.dart';
 import 'procedure_detail_screen.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -188,10 +189,20 @@ class _SearchScreenState extends State<SearchScreen> {
                                       ),
                                     );
                                   } else if (hit.type == 'Office') {
-                                    widget.controller.setTab(3);
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => DirectoryScreen(
+                                          controller: widget.controller,
+                                        ),
+                                      ),
+                                    );
+                                  } else if (hit.type == 'Form') {
+                                    widget.controller
+                                        .setTab(UrbaniaController.tabTemplates);
                                     Navigator.of(context).pop();
                                   } else {
-                                    widget.controller.setTab(4);
+                                    widget.controller
+                                        .setTab(UrbaniaController.tabReference);
                                     Navigator.of(context).pop();
                                   }
                                 },

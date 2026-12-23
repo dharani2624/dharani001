@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../core/constants/app_constants.dart';
 import '../data/repositories/municipality_repository.dart';
 import '../data/repositories/user_data_repository.dart';
+import '../data/services/auth_api_service.dart';
 import '../models/office.dart';
 import '../models/procedure.dart';
 import '../models/reference_models.dart';
@@ -26,12 +28,15 @@ class SearchHit {
 class UrbaniaController extends ChangeNotifier {
   final MunicipalityRepository _municipalityRepo;
   final UserDataRepository _userDataRepo;
+  final AuthApiService _authApi;
 
   UrbaniaController({
     MunicipalityRepository? municipalityRepo,
     UserDataRepository? userDataRepo,
+    AuthApiService? authApi,
   })  : _municipalityRepo = municipalityRepo ?? const MunicipalityRepository(),
-        _userDataRepo = userDataRepo ?? UserDataRepository();
+        _userDataRepo = userDataRepo ?? UserDataRepository(),
+        _authApi = authApi ?? AuthApiService();
 
   bool _isLoading = true;
   String? _loadError;
@@ -59,6 +64,26 @@ class UrbaniaController extends ChangeNotifier {
   ReferenceBundle get reference => _reference;
   UserPreferences get prefs => _prefs;
 
+  // Sidebar section indices:
+  // 0 Home, 1 Guides, 2 Quiz, 3 Templates, 4 SLAs & Fees,
+  // 5 Reference, 6 Saved Items, 7 Settings
+  static const int tabHome = 0;
+  static const int tabGuides = 1;
+  static const int tabQuiz = 2;
+  static const int tabTemplates = 3;
+  static const int tabSlasFees = 4;
+  static const int tabReference = 5;
+  static const int tabSaved = 6;
+  static const int tabSettings = 7;
+
+  bool get isAuthenticated => _prefs.isAuthenticated;
+  bool get rememberMe => _prefs.rememberMe;
+  String get apiBaseUrl => _prefs.apiBaseUrl.trim().isEmpty
+      ? AppConstants.defaultApiBaseUrl
+      : _prefs.apiBaseUrl.trim();
+
+  UserAccount? get currentUser => _prefs.activeUser;
+
   ThemeMode get themeMode => _prefs.themeMode;
   double get textScale => _prefs.textScale;
   bool get onboardingComplete => _prefs.onboardingComplete;
@@ -72,7 +97,54 @@ class UrbaniaController extends ChangeNotifier {
 
     try {
       final data = await _municipalityRepo.loadAll();
-      final userPrefs = await _userDataRepo.load();
+      UserPreferences userPrefs;
+      try {
+        userPrefs = await _userDataRepo.load();
+      } catch (_) {
+        userPrefs = const UserPreferences(
+          apiBaseUrl: AppConstants.defaultApiBaseUrl,
+        );
+      }
+
+      // Verify saved session token against backend when available.
+      if (userPrefs.isAuthenticated &&
+          userPrefs.authToken != null &&
+          userPrefs.authToken!.isNotEmpty) {
+        final baseUrl = userPrefs.apiBaseUrl.isEmpty
+            ? AppConstants.defaultApiBaseUrl
+            : userPrefs.apiBaseUrl;
+        try {
+          final verifiedUser = await _authApi.fetchMe(
+            baseUrl: baseUrl,
+            token: userPrefs.authToken!,
+          );
+          userPrefs = userPrefs.copyWith(activeUser: verifiedUser);
+          final remote = await _authApi.fetchUserData(
+            baseUrl: baseUrl,
+            token: userPrefs.authToken!,
+          );
+          if (remote != null) {
+            userPrefs = userPrefs.copyWith(
+              bookmarkedIds: remote.bookmarkedIds,
+              progressByProcedure: remote.progressByProcedure,
+              recentSearches: remote.recentSearches,
+              lastProcedureId: remote.lastProcedureId,
+            );
+          }
+        } on ApiException catch (e) {
+          if (e.statusCode == 401) {
+            userPrefs = userPrefs.copyWith(
+              isAuthenticated: false,
+              rememberMe: false,
+              clearAuthToken: true,
+              clearActiveUser: true,
+            );
+          }
+        } catch (_) {
+          // Keep cached remembered session when server is temporarily offline.
+        }
+      }
+
       _categories = data.categories;
       _procedures = data.procedures;
       _offices = data.offices;
@@ -105,7 +177,19 @@ class UrbaniaController extends ChangeNotifier {
           holidays: [],
           emergencyContacts: [],
         );
-    _prefs = prefs ?? const UserPreferences(onboardingComplete: true);
+    _prefs = prefs ??
+        const UserPreferences(
+          onboardingComplete: true,
+          isAuthenticated: true,
+          authToken: 'test-token',
+          apiBaseUrl: AppConstants.defaultApiBaseUrl,
+          activeUser: UserAccount(
+            id: 'test-user',
+            fullName: 'Urbania Resident',
+            email: 'demo@urbania.app',
+            mobileNumber: '+15550101234',
+          ),
+        );
     _isLoading = false;
     _loadError = null;
     notifyListeners();
@@ -199,11 +283,21 @@ class UrbaniaController extends ChangeNotifier {
     return items;
   }
 
-  Future<void> _persist() async {
+  Future<void> _persist({bool syncRemote = false}) async {
     try {
       await _userDataRepo.save(_prefs);
     } catch (_) {
       // Keep UI responsive even if local storage plugin is unavailable.
+    }
+    if (syncRemote &&
+        _prefs.isAuthenticated &&
+        _prefs.authToken != null &&
+        _prefs.authToken!.isNotEmpty) {
+      await _authApi.saveUserData(
+        baseUrl: apiBaseUrl,
+        token: _prefs.authToken!,
+        state: _prefs,
+      );
     }
   }
 
@@ -215,6 +309,140 @@ class UrbaniaController extends ChangeNotifier {
 
   Future<void> replayOnboarding() async {
     _prefs = _prefs.copyWith(onboardingComplete: false);
+    notifyListeners();
+    await _persist();
+  }
+
+  Future<bool> checkBackendHealth([String? overrideUrl]) {
+    return _authApi.checkHealth(overrideUrl ?? apiBaseUrl);
+  }
+
+  Future<void> setApiBaseUrl(String newUrl) async {
+    final clean = newUrl.trim();
+    _prefs = _prefs.copyWith(
+      apiBaseUrl: clean.isEmpty ? AppConstants.defaultApiBaseUrl : clean,
+    );
+    notifyListeners();
+    await _persist();
+  }
+
+  /// Signs in through the Urbania backend API.
+  /// Returns null on success, or a friendly error message.
+  Future<String?> login({
+    required String email,
+    required String password,
+    required bool rememberMe,
+  }) async {
+    try {
+      final session = await _authApi.login(
+        baseUrl: apiBaseUrl,
+        email: email,
+        password: password,
+      );
+
+      final remote = await _authApi.fetchUserData(
+        baseUrl: apiBaseUrl,
+        token: session.token,
+      );
+
+      _selectedTabIndex = tabHome;
+      _prefs = _prefs.copyWith(
+        isAuthenticated: true,
+        rememberMe: rememberMe,
+        authToken: session.token,
+        activeUser: session.user,
+        onboardingComplete: true,
+        bookmarkedIds: remote?.bookmarkedIds,
+        progressByProcedure: remote?.progressByProcedure,
+        recentSearches: remote?.recentSearches,
+        lastProcedureId: remote?.lastProcedureId,
+      );
+      notifyListeners();
+      await _persist();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Unable to sign in right now. Please try again.';
+    }
+  }
+
+  /// Registers a new account on the Urbania backend API.
+  /// Returns null on success, or a friendly error message.
+  Future<String?> register({
+    required String fullName,
+    required String email,
+    required String mobileNumber,
+    required String password,
+  }) async {
+    try {
+      final session = await _authApi.register(
+        baseUrl: apiBaseUrl,
+        fullName: fullName,
+        email: email,
+        mobileNumber: mobileNumber,
+        password: password,
+      );
+
+      _selectedTabIndex = tabHome;
+      _prefs = _prefs.copyWith(
+        isAuthenticated: true,
+        rememberMe: true,
+        authToken: session.token,
+        activeUser: session.user,
+        onboardingComplete: true,
+      );
+      notifyListeners();
+      await _persist();
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Unable to create account right now. Please try again.';
+    }
+  }
+
+  /// Requests a single-use 6-digit password reset code from the backend.
+  Future<ForgotPasswordResponse> requestPasswordReset(String email) {
+    return _authApi.requestPasswordReset(
+      baseUrl: apiBaseUrl,
+      email: email,
+    );
+  }
+
+  /// Verifies the reset code and updates the user's password hash on backend.
+  Future<String?> resetPasswordWithCode({
+    required String email,
+    required String resetCode,
+    required String newPassword,
+  }) async {
+    try {
+      await _authApi.resetPassword(
+        baseUrl: apiBaseUrl,
+        email: email,
+        resetCode: resetCode,
+        newPassword: newPassword,
+      );
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Unable to reset password right now. Please try again.';
+    }
+  }
+
+  Future<void> logout() async {
+    final token = _prefs.authToken;
+    if (token != null && token.isNotEmpty) {
+      await _authApi.logout(baseUrl: apiBaseUrl, token: token);
+    }
+    _selectedTabIndex = tabHome;
+    _prefs = _prefs.copyWith(
+      isAuthenticated: false,
+      rememberMe: false,
+      clearAuthToken: true,
+      clearActiveUser: true,
+    );
     notifyListeners();
     await _persist();
   }
@@ -246,7 +474,7 @@ class UrbaniaController extends ChangeNotifier {
     }
     _prefs = _prefs.copyWith(bookmarkedIds: updated);
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> toggleStep(String procedureId, String stepId) async {
@@ -267,7 +495,7 @@ class UrbaniaController extends ChangeNotifier {
       progressByProcedure: map,
     );
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> toggleDocument(String procedureId, String docId) async {
@@ -288,7 +516,7 @@ class UrbaniaController extends ChangeNotifier {
       progressByProcedure: map,
     );
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> toggleMarkedComplete(String procedureId) async {
@@ -300,7 +528,7 @@ class UrbaniaController extends ChangeNotifier {
     );
     _prefs = _prefs.copyWith(progressByProcedure: map);
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> saveNote(String procedureId, String note) async {
@@ -315,7 +543,7 @@ class UrbaniaController extends ChangeNotifier {
       progressByProcedure: map,
     );
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> setReminder(String procedureId, DateTime? date) async {
@@ -328,7 +556,7 @@ class UrbaniaController extends ChangeNotifier {
     );
     _prefs = _prefs.copyWith(progressByProcedure: map);
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> resetProcedureProgress(String procedureId) async {
@@ -339,7 +567,7 @@ class UrbaniaController extends ChangeNotifier {
       clearLastProcedure: _prefs.lastProcedureId == procedureId,
     );
     notifyListeners();
-    await _persist();
+    await _persist(syncRemote: true);
   }
 
   Future<void> addRecentSearch(String query) async {

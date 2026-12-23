@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/procedure.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
@@ -6,8 +6,13 @@ import 'procedure_detail_screen.dart';
 
 class SavedScreen extends StatefulWidget {
   final UrbaniaController controller;
+  final VoidCallback? onMenuPressed;
 
-  const SavedScreen({super.key, required this.controller});
+  const SavedScreen({
+    super.key,
+    required this.controller,
+    this.onMenuPressed,
+  });
 
   @override
   State<SavedScreen> createState() => _SavedScreenState();
@@ -53,7 +58,8 @@ class _SavedScreenState extends State<SavedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Saved & Progress'),
+        leading: menuLeadingButton(widget.onMenuPressed),
+        title: const Text('Saved Items'),
       ),
       body: Column(
         children: [

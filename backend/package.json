@@ -1,0 +1,13 @@
+{
+  "name": "urbania-backend",
+  "version": "1.0.0",
+  "description": "Local authentication and sync API server for Urbania - Municipality Guide",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

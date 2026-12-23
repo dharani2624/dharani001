@@ -21,3 +21,10 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Local backend runtime secrets & database
+backend/data/
+
+# Large generated APK/AAB binaries
+apk/*.apk
+apk/*.aab

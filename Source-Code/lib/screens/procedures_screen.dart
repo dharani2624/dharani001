@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/procedure.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
@@ -9,12 +9,14 @@ class ProceduresScreen extends StatefulWidget {
   final UrbaniaController controller;
   final String? initialCategoryId;
   final bool showBackButton;
+  final VoidCallback? onMenuPressed;
 
   const ProceduresScreen({
     super.key,
     required this.controller,
     this.initialCategoryId,
     this.showBackButton = false,
+    this.onMenuPressed,
   });
 
   @override
@@ -93,7 +95,10 @@ class _ProceduresScreenState extends State<ProceduresScreen> {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: widget.showBackButton,
-        title: Text(selectedCatObj?.shortName ?? 'Procedures'),
+        leading: widget.showBackButton
+            ? null
+            : menuLeadingButton(widget.onMenuPressed),
+        title: Text(selectedCatObj?.shortName ?? 'Guides'),
         actions: [
           IconButton(
             tooltip: 'Search procedures',

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/procedure.dart';
 
@@ -324,5 +324,14 @@ Future<void> copyWithSnackbar(
       behavior: SnackBarBehavior.floating,
       duration: const Duration(seconds: 2),
     ),
+  );
+}
+
+Widget? menuLeadingButton(VoidCallback? onMenuPressed) {
+  if (onMenuPressed == null) return null;
+  return IconButton(
+    tooltip: 'Open menu',
+    icon: const Icon(Icons.menu_rounded),
+    onPressed: onMenuPressed,
   );
 }

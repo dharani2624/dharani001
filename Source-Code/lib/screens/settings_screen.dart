@@ -1,12 +1,84 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
 
 class SettingsScreen extends StatelessWidget {
   final UrbaniaController controller;
+  final VoidCallback? onMenuPressed;
 
-  const SettingsScreen({super.key, required this.controller});
+  const SettingsScreen({
+    super.key,
+    required this.controller,
+    this.onMenuPressed,
+  });
+
+  Future<void> _configureServer(BuildContext context) async {
+    final urlController = TextEditingController(text: controller.apiBaseUrl);
+    String? statusText;
+    bool checking = false;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Backend Server URL'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: urlController,
+                keyboardType: TextInputType.url,
+                decoration: const InputDecoration(
+                  labelText: 'Server URL',
+                  hintText: 'http://10.241.87.110:3000',
+                ),
+              ),
+              if (statusText != null) ...[
+                const SizedBox(height: 10),
+                Text(statusText!, style: Theme.of(ctx).textTheme.bodySmall),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: checking
+                  ? null
+                  : () async {
+                      setDialogState(() {
+                        checking = true;
+                        statusText = 'Checking…';
+                      });
+                      final ok = await controller
+                          .checkBackendHealth(urlController.text);
+                      if (!ctx.mounted) return;
+                      setDialogState(() {
+                        checking = false;
+                        statusText = ok
+                            ? 'Connected successfully!'
+                            : 'Could not reach server.';
+                      });
+                    },
+              child: const Text('Test'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                await controller.setApiBaseUrl(urlController.text);
+                if (ctx.mounted) Navigator.of(ctx).pop();
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    urlController.dispose();
+  }
 
   Future<void> _confirmAction(
     BuildContext context, {
@@ -50,7 +122,10 @@ class SettingsScreen extends StatelessWidget {
       builder: (context, _) {
         final scheme = Theme.of(context).colorScheme;
         return Scaffold(
-          appBar: AppBar(title: const Text('Settings')),
+          appBar: AppBar(
+            leading: menuLeadingButton(onMenuPressed),
+            title: const Text('Settings'),
+          ),
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
@@ -129,6 +204,17 @@ class SettingsScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     ListTile(
+                      leading: const Icon(Icons.cloud_outlined),
+                      title: const Text('Backend Server URL'),
+                      subtitle: Text(
+                        controller.apiBaseUrl,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      onTap: () => _configureServer(context),
+                    ),
+                    const Divider(),
+                    ListTile(
                       leading: const Icon(Icons.history),
                       title: const Text('Clear recent searches'),
                       onTap: () => _confirmAction(
@@ -171,6 +257,26 @@ class SettingsScreen extends StatelessWidget {
                         controller.replayOnboarding();
                         Navigator.of(context).popUntil((r) => r.isFirst);
                       },
+                    ),
+                    const Divider(),
+                    ListTile(
+                      leading: Icon(Icons.logout_rounded, color: scheme.error),
+                      title: Text(
+                        'Logout',
+                        style: TextStyle(color: scheme.error),
+                      ),
+                      onTap: () => _confirmAction(
+                        context,
+                        title: 'Logout?',
+                        message:
+                            'Signs out of your session and returns to the Login screen.',
+                        onConfirm: () async {
+                          await controller.logout();
+                          if (context.mounted) {
+                            Navigator.of(context).popUntil((r) => r.isFirst);
+                          }
+                        },
+                      ),
                     ),
                   ],
                 ),

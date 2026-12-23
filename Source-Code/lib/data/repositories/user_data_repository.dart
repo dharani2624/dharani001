@@ -1,6 +1,7 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/constants/app_constants.dart';
 import '../../models/user_data.dart';
 
 class UserDataRepository {
@@ -11,9 +12,18 @@ class UserDataRepository {
   static const _kBookmarks = 'urbania_bookmarks';
   static const _kRecentSearches = 'urbania_recent_searches';
   static const _kProgress = 'urbania_progress_map';
+  static const _kRememberMe = 'urbania_remember_me';
+  static const _kAuthToken = 'urbania_auth_token';
+  static const _kActiveUser = 'urbania_active_user';
+  static const _kApiBaseUrl = 'urbania_api_base_url';
 
   Future<UserPreferences> load() async {
-    final prefs = await SharedPreferences.getInstance();
+    SharedPreferences? prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      return const UserPreferences(apiBaseUrl: AppConstants.defaultApiBaseUrl);
+    }
 
     final themeName = prefs.getString(_kThemeMode) ?? ThemeMode.system.name;
     final themeMode = ThemeMode.values.firstWhere(
@@ -33,10 +43,30 @@ class UserDataRepository {
           ),
         );
       } catch (_) {
-        // Gracefully recover if stored JSON is malformed.
         progressMap = {};
       }
     }
+
+    final rememberMe = prefs.getBool(_kRememberMe) ?? false;
+    final authToken = rememberMe ? prefs.getString(_kAuthToken) : null;
+    UserAccount? activeUser;
+    if (rememberMe && authToken != null && authToken.isNotEmpty) {
+      final rawUser = prefs.getString(_kActiveUser);
+      if (rawUser != null && rawUser.isNotEmpty) {
+        try {
+          activeUser = UserAccount.fromJson(
+            jsonDecode(rawUser) as Map<String, dynamic>,
+          );
+        } catch (_) {
+          activeUser = null;
+        }
+      }
+    }
+
+    final savedUrl = prefs.getString(_kApiBaseUrl);
+    final apiBaseUrl = (savedUrl != null && savedUrl.trim().isNotEmpty)
+        ? savedUrl.trim()
+        : AppConstants.defaultApiBaseUrl;
 
     return UserPreferences(
       onboardingComplete: prefs.getBool(_kOnboarding) ?? false,
@@ -46,6 +76,11 @@ class UserDataRepository {
       bookmarkedIds: (prefs.getStringList(_kBookmarks) ?? const []).toSet(),
       recentSearches: prefs.getStringList(_kRecentSearches) ?? const [],
       progressByProcedure: progressMap,
+      isAuthenticated: authToken != null && authToken.isNotEmpty,
+      rememberMe: rememberMe,
+      authToken: authToken,
+      activeUser: activeUser,
+      apiBaseUrl: apiBaseUrl,
     );
   }
 
@@ -54,6 +89,13 @@ class UserDataRepository {
     await prefs.setBool(_kOnboarding, state.onboardingComplete);
     await prefs.setString(_kThemeMode, state.themeMode.name);
     await prefs.setDouble(_kTextScale, state.textScale);
+    await prefs.setString(
+      _kApiBaseUrl,
+      state.apiBaseUrl.trim().isEmpty
+          ? AppConstants.defaultApiBaseUrl
+          : state.apiBaseUrl.trim(),
+    );
+
     if (state.lastProcedureId != null) {
       await prefs.setString(_kLastProcedure, state.lastProcedureId!);
     } else {
@@ -66,5 +108,24 @@ class UserDataRepository {
       (key, value) => MapEntry(key, value.toJson()),
     );
     await prefs.setString(_kProgress, jsonEncode(serialized));
+
+    final persistSession = state.isAuthenticated &&
+        state.rememberMe &&
+        state.authToken != null &&
+        state.authToken!.isNotEmpty;
+
+    await prefs.setBool(_kRememberMe, persistSession);
+    if (persistSession) {
+      await prefs.setString(_kAuthToken, state.authToken!);
+      if (state.activeUser != null) {
+        await prefs.setString(
+          _kActiveUser,
+          jsonEncode(state.activeUser!.toJson()),
+        );
+      }
+    } else {
+      await prefs.remove(_kAuthToken);
+      await prefs.remove(_kActiveUser);
+    }
   }
 }

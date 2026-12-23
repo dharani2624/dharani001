@@ -1,12 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
 
 class ReferenceScreen extends StatelessWidget {
   final UrbaniaController controller;
+  final VoidCallback? onMenuPressed;
 
-  const ReferenceScreen({super.key, required this.controller});
+  const ReferenceScreen({
+    super.key,
+    required this.controller,
+    this.onMenuPressed,
+  });
 
   Future<void> _callOrCopy(BuildContext context, String number) async {
     try {
@@ -29,6 +34,7 @@ class ReferenceScreen extends StatelessWidget {
       length: 4,
       child: Scaffold(
         appBar: AppBar(
+          leading: menuLeadingButton(onMenuPressed),
           title: const Text('Reference Hub'),
           bottom: const TabBar(
             isScrollable: true,

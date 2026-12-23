@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppConstants {
   AppConstants._();
@@ -7,6 +7,10 @@ class AppConstants {
   static const String appSubtitle = 'Municipality Guide';
   static const String appVersion = '1.0.0';
   static const String packageId = 'com.example.urbania';
+  static const String defaultApiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://10.241.87.110:3000',
+  );
 
   static const String disclaimerText =
       'Sample civic guidance is bundled for offline reference. Fees, forms, and office hours may vary—confirm with your local municipality before submitting an application.';

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../core/constants/app_constants.dart';
 import '../core/utils/formatters.dart';
 import '../providers/urbania_controller.dart';
 import '../widgets/common_widgets.dart';
+import 'directory_screen.dart';
 import 'procedure_detail_screen.dart';
 import 'procedures_screen.dart';
 import 'search_screen.dart';
@@ -10,8 +11,13 @@ import 'settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final UrbaniaController controller;
+  final VoidCallback? onMenuPressed;
 
-  const HomeScreen({super.key, required this.controller});
+  const HomeScreen({
+    super.key,
+    required this.controller,
+    this.onMenuPressed,
+  });
 
   void _openProcedure(BuildContext context, String id) {
     final proc = controller.procedureById(id);
@@ -36,6 +42,7 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        leading: menuLeadingButton(onMenuPressed),
         title: Row(
           children: [
             Container(
@@ -261,7 +268,8 @@ class HomeScreen extends StatelessWidget {
                 child: _QuickActionTile(
                   icon: Icons.emergency_outlined,
                   label: 'Helplines',
-                  onTap: () => controller.setTab(4),
+                  onTap: () =>
+                      controller.setTab(UrbaniaController.tabReference),
                 ),
               ),
               const SizedBox(width: 10),
@@ -269,7 +277,14 @@ class HomeScreen extends StatelessWidget {
                 child: _QuickActionTile(
                   icon: Icons.location_on_outlined,
                   label: 'Office Hours',
-                  onTap: () => controller.setTab(3),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            DirectoryScreen(controller: controller),
+                      ),
+                    );
+                  },
                 ),
               ),
               const SizedBox(width: 10),
